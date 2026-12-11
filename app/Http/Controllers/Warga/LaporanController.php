@@ -138,7 +138,7 @@ class LaporanController extends Controller
 
         abort_unless(Foto::ada($laporan->foto), 404);
 
-        return Storage::disk('public')->response($laporan->foto, null, [
+        return Storage::disk(Foto::disk())->response($laporan->foto, null, [
             'Cache-Control' => 'private, max-age=3600',
         ]);
     }

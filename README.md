@@ -94,6 +94,8 @@ Data contoh dibuat oleh `DemoSeeder`, yang hanya berjalan ketika `APP_ENV=local`
 
 Sebelum aplikasi dipasang di server, pastikan `APP_ENV=production`, `LAPOR_DEMO_AKTIF=false`, dan `DemoSeeder` tidak dijalankan. Contoh konfigurasi produksi ada di [`.env.production.example`](.env.production.example).
 
+Di server tanpa disk persisten (mis. Vercel), foto wajib disimpan di object storage: set `LAPOR_FOTO_DISK=s3` beserta kredensial S3 pada `.env`. Panduan lengkap ada di [`dokumentasi/DEPLOY-VERCEL-SUPABASE.md`](dokumentasi/DEPLOY-VERCEL-SUPABASE.md).
+
 ## Pengujian
 
 ```bash
@@ -134,6 +136,8 @@ tests/                Pengujian fitur
 ## Dokumentasi
 
 Tangkapan layar dan penjelasan proyek dalam bahasa nonteknis tersedia di [`dokumentasi/LAPORAN.md`](dokumentasi/LAPORAN.md).
+
+Panduan deploy ke Vercel + Supabase (gratis, tanpa kartu kredit) ada di [`dokumentasi/DEPLOY-VERCEL-SUPABASE.md`](dokumentasi/DEPLOY-VERCEL-SUPABASE.md).
 
 ## Lisensi
 

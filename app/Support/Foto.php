@@ -13,9 +13,17 @@ use Illuminate\Support\Facades\Storage;
  */
 class Foto
 {
+    /**
+     * Nama disk penyimpanan foto (lihat config/lapor.php).
+     */
+    public static function disk(): string
+    {
+        return (string) config('lapor.foto_disk', 'public');
+    }
+
     public static function simpan(UploadedFile $file, string $folder): string
     {
-        return $file->store($folder, 'public');
+        return $file->store($folder, self::disk());
     }
 
     public static function hapus(?string $path): void
@@ -24,13 +32,13 @@ class Foto
             return;
         }
 
-        if (Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        if (Storage::disk(self::disk())->exists($path)) {
+            Storage::disk(self::disk())->delete($path);
         }
     }
 
     public static function ada(?string $path): bool
     {
-        return (bool) $path && Storage::disk('public')->exists($path);
+        return (bool) $path && Storage::disk(self::disk())->exists($path);
     }
 }

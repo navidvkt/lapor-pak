@@ -89,7 +89,7 @@ class ProfilController extends Controller
 
         abort_unless(Foto::ada($user->foto), 404);
 
-        return Storage::disk('public')->response($user->foto, null, [
+        return Storage::disk(Foto::disk())->response($user->foto, null, [
             'Cache-Control' => 'private, max-age=3600',
         ]);
     }

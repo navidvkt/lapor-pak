@@ -48,4 +48,17 @@ return [
 
     'foto_maks_kb' => (int) env('LAPOR_FOTO_MAKS_KB', 2048),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Disk penyimpanan foto
+    |--------------------------------------------------------------------------
+    |
+    | Nama disk pada config/filesystems.php. Default "public" (disk lokal,
+    | cocok untuk server biasa). Pada server tanpa disk persisten seperti
+    | Vercel, isi dengan "s3" agar foto tersimpan di object storage.
+    |
+    */
+
+    'foto_disk' => env('LAPOR_FOTO_DISK', 'public'),
+
 ];

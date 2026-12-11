@@ -1,0 +1,14 @@
+# Jangan unggah dependensi lokal; runtime menjalankan composer install sendiri.
+/vendor
+/node_modules
+
+# Rahasia & berkas lokal
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+database/database.sqlite
+
+# Arsip & dokumentasi (tidak dipakai saat runtime)
+/arsip-rilis
+/dokumentasi
